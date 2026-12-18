@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  finn-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile.http
+    image: finn-mcp:http
+    restart: unless-stopped
+    labels:
+      - com.centurylinklabs.watchtower.enable=false
+    ports:
+      - "${HOST_IP:-127.0.0.1}:8005:8005"
+    environment:
+      - PORT=8005
+      - MCP_PATH_TOKEN=finn-no-mcp
+    networks:
+      - mcp-network
+
+networks:
+  mcp-network:
+    external: false
