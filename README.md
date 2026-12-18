@@ -97,6 +97,33 @@ Config file locations:
 - **Linux:** `~/.config/claude/claude_desktop_config.json`
 - **Windows:** `%APPDATA%\Claude\claude_desktop_config.json`
 
+### HTTP Server
+
+For network-accessible deployments, the MCP server can run in HTTP mode using the SDK's StreamableHTTPServerTransport. This exposes the same tools over HTTP POST requests.
+
+**Local development:**
+
+```bash
+npm run start:http
+# Server listens on PORT (default 8005)
+# Endpoint: POST /mcp/finn-no-mcp
+```
+
+**Docker deployment:**
+
+Build and run with Docker Compose:
+
+```bash
+docker compose up -d
+```
+
+The container exposes port 8005. Configure the host IP binding via the `HOST_IP` environment variable (see `.env.example`). Without `HOST_IP`, the port binds to 127.0.0.1 only.
+
+Environment variables:
+- `PORT`: HTTP listening port (default: 8005)
+- `MCP_PATH_TOKEN`: URL path token (default: `finn-no-mcp`)
+- `HOST_IP`: Host interface to bind the published port (optional; defaults to 127.0.0.1)
+
 ## Examples
 
 - "Search for 'skjorter' on FINN Torget"

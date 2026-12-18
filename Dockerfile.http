@@ -1,0 +1,16 @@
+# Build stage: install dependencies
+FROM node:22-alpine AS build
+WORKDIR /app
+COPY package.json ./
+RUN npm install --omit=dev
+
+# Runtime stage: copy only what's needed
+FROM node:22-alpine
+WORKDIR /app
+COPY package.json ./
+COPY --from=build /app/node_modules ./node_modules
+COPY src/ ./src/
+
+EXPOSE 8005
+ENV PORT=8005
+CMD ["node", "src/http-server.js"]
